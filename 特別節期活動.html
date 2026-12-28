@@ -266,6 +266,66 @@
   	border-radius: 8px;
   	box-sizing: border-box;
   }
+
+  /* 單張圖片＋壓字外框（沿用輪播圖風格） */
+  .single-photo-box {
+    position: relative;      /* 關鍵：讓裡面的 caption 以這張圖為基準定位 */
+    max-width: 450px;        /* 控制圖片大小，想再大可改 500px 或 600px */
+    margin: 20px auto;       /* 水平置中 */
+    border-radius: 10px;     /* 跟你的輪播圖一樣的圓角 */
+    overflow: hidden;        /* 讓圓角裁切掉圖片尖角 */
+  }
+
+  .single-photo-box img {
+    width: 100%;             /* 跟著外框大小自動縮放 */
+    height: auto;
+    display: block;          /* 消除圖片底部多餘的微小縫隙 */
+  }
+
+  /* 直接沿用你原本輪播圖的文字樣式 */
+  .single-photo-box .caption {
+    position: absolute;
+    bottom: 12px;            /* 沒有點點了，所以比原本的 35px 再往下貼近底部 */
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    background: rgba(0,0,0,0.35); /* 稍微加深一點點讓白字更清楚 */
+    padding: 4px 12px;
+    border-radius: 4px;
+    white-space: nowrap;     /* 避免文字太長被折成兩行 */
+    z-index: 2;
+  }
+  
+  h4 {
+    text-align: center;
+  }
+  	
+  .quick-buttons {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto; /* 手機版按鈕太多時可以左右滑動 */
+  padding: 8px 10px;
+  background-color: #f9f9f9;
+  }
+
+  .quick-buttons button {
+    white-space: nowrap; /* 防止按鈕文字換行 */
+    background-color: #ffffff;
+    border: 1px solid #4a90e2; /* 可以改成你們教會招牌的藍色！ */
+    color: #4a90e2;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .quick-buttons button:hover {
+    background-color: #4a90e2;
+    color: #ffffff;
+  }
 }
     </style>
   </head>
