@@ -266,6 +266,10 @@
   	border-radius: 8px;
   	box-sizing: border-box;
   }
+
+  h4 {
+    text-align: center;
+  }
 }
     </style>
   </head>
@@ -294,7 +298,7 @@
         <li><a href="牧師名單.html">牧師名單</a></li>
         <li><a href="教會場地.html">教會場地</a></li>
         <li><a href="敬拜流程.html">敬拜流程</a></li>
-        <li><a href="外聘講員.html">外聘講員</a></li>
+        <li><a href="主日學與崇拜.html">主日學與崇拜</a></li>
       </ul>
     </li>
     <li><a href="主日回顧.html">主日回顧</a></li>
@@ -311,9 +315,20 @@
 	</nav>
     <div class="content">
       <h2>歡迎來到興雅三一堂網站</h2>
-      <p>目前本堂主日證道以本堂牧者為主，並不定期邀請外聘講員。</p>
-	  <p>過去曾蒙黃德福牧師、鄭頌苑牧師等牧者蒞臨證道，成為本堂寶貴的祝福。</p>
-	  <p>歡迎弟兄姊妹與教會外的朋友踴躍參加主日崇拜，一同領受主的恩典。</p>
+      <h3>主日學與崇拜</h3>
+      <h4>教會主日主要分兩部分，外面的為成人主日崇拜，裡面中庭也設有小朋友的主日學部分。</h4>
+      <div style="max-width: 650px; margin: 20px auto; text-align: center;">
+      <img src="主日崇拜.jpg" style="width: 100%; height: auto; display: block; border-radius: 10px;" alt="" />
+      <div style="display: inline-block; margin-top: 12px; color: white; font-size: 20px; font-weight: bold; text-shadow: 1px 1px 4px rgba(0,0,0,0.6); background: rgba(0,0,0,0.35); padding: 6px 16px; border-radius: 6px;">外部主日部分會於講堂由牧師講道</div>
+
+      <br></br>
+      <div style="max-width: 650px; margin: 20px auto; text-align: center;">
+      <img src="主日學.jpg" style="width: 100%; height: auto; display: block; border-radius: 10px;" alt="" />
+      <div style="display: inline-block; margin-top: 12px; color: white; font-size: 20px; font-weight: bold; text-shadow: 1px 1px 4px rgba(0,0,0,0.6); background: rgba(0,0,0,0.35); padding: 6px 16px; border-radius: 6px;">主日學會在中庭部分有老師帶領並講故事</div>
+    </div>
+    </div>
+    <br></br>
+    <h4>歡迎有興趣的弟兄姊妹帶領孩子們進到我們教會一起學習神的話。</h4>
       <!-- 在這裡添加更多內容 -->
     </div>
 	<div id="ai-helper" style="border:1px solid #ccc; padding:10px; max-width:400px; background:#f9f9f9; border-radius:8px;">
@@ -366,7 +381,7 @@
     } else if (lower.includes('聚會流程') || lower.includes('流程') || lower.includes('程序')) {
 	  return '我們的主日聚會從上午10點正式開始；若是敬拜讚美團隊的同工，則會在9點半先行練習。聚會流程是：首先由司會帶領宣召，接著是敬拜讚美時間，然後牧師會講道。如果是每月的第一個主日，會舉行聖餐；4月的第一主日則會進行清明追思。接下來是奉獻時間，若當天有新朋友也會歡迎與介紹。若是聖誕節將會有表演節目。之後我們會唱讚美詩歌本的第11首(聖誕節唱平安夜)，最後由牧師祝禱，並唱阿們頌作為結束喔～歡迎您來親身體驗我們的聚會！';
     } else if (lower.includes('今日經文') || lower.includes('今日經節') || lower.includes('今天經文') || lower.includes('今天經節') || lower.includes('靈修經文') || lower.includes('靈修經節') || lower.includes('今日的經節') || lower.includes('今日的經文') || lower.includes('今天的經節') || lower.includes('今天的經文')) {
-	  return '今日經文為尼希米記 8：2~3、6、8~10，可於手機查詢或於此網站的有關教會服務下的每日經文查看此處經文。';
+	  return '今日經文為詩篇 42：1~5，可於手機查詢或於此網站的有關教會服務下的每日經文查看此處經文。';
 	} else if (lower === '嗨' || lower === '哈囉' || lower === '你好' || lower === '嗨嗨' || lower === '平安') {
       return '平安！您好呀！今天想詢問我什麼問題呢？ ^v^';
 	} else {
