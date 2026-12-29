@@ -1198,7 +1198,8 @@ h3 {
         </div> -->
       </section>
     </div>
-    <div id="ai-helper" style="border:1px solid #ccc; padding:10px; max-width:400px; background:#f9f9f9; border-radius:8px;">
+    <script src="ai-bot.js"></script>
+  <!--  <div id="ai-helper" style="border:1px solid #ccc; padding:10px; max-width:400px; background:#f9f9f9; border-radius:8px;">
 		<h3>AI 小助手</h3>
 		<div id="chat-box" style="height:150px; overflow-y:auto; border:1px solid #ddd; padding:8px; background:#fff; margin-bottom:8px;"></div>
 		<input type="text" id="user-input" placeholder="請輸入您的問題..." style="width:calc(100% - 70px); padding:6px;"/>
@@ -1272,7 +1273,7 @@ h3 {
       sendBtn.click();
     }
   });
-</script>	
+</script>	-->
     <script>
       function handleSelect(select) {
         select.options[0].style.display = 'none';
@@ -1345,15 +1346,114 @@ h3 {
   });
 </script>
 
+
+    
+<script>
+  // YouTube 播放器管理
+  let activeMonthId = null;
+  const youtubePlayers = new Map();
+
+  // 載入 YouTube IFrame API
+  const youtubeApiReady = new Promise(resolve => {
+    window.onYouTubeIframeAPIReady = resolve;
+
+    const script = document.createElement('script');
+    script.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(script);
+  });
+
+  // 清除舊月份播放器
+  function removeMonthPlayers() {
+    youtubePlayers.forEach((player, iframe) => {
+      const container = iframe.parentNode;
+      const replacement = iframe.cloneNode(false);
+
+      // destroy 會移除原本的 iframe
+      player.destroy();
+
+      // 放回保留原本屬性的 iframe
+      if (container) {
+        container.appendChild(replacement);
+      }
+    });
+
+    youtubePlayers.clear();
+
+    // 卸載所有月份影片
+    document.querySelectorAll(
+      '.month-content .video-container iframe'
+    ).forEach(video => {
+      video.removeAttribute('src');
+    });
+  }
+
+  // 初始化目前月份的影片
+  async function loadMonthVideos(month) {
+    await youtubeApiReady;
+
+    // 如果使用者已經切換到其他月份，就不載入舊月份
+    if (activeMonthId !== month.id) return;
+
+    month.querySelectorAll(
+      '.video-container iframe'
+    ).forEach(video => {
+      if (youtubePlayers.has(video)) return;
+
+      const videoUrl = video.dataset.src;
+      if (!videoUrl) return;
+
+      const url = new URL(videoUrl);
+      url.searchParams.set('enablejsapi', '1');
+      url.searchParams.set('origin', window.location.origin);
+
+      video.src = url.toString();
+
+      const player = new YT.Player(video, {
+        events: {
+          onStateChange: function(event) {
+            // 有影片開始播放時，暫停其他影片
+            if (event.data === YT.PlayerState.PLAYING) {
+              youtubePlayers.forEach(otherPlayer => {
+                if (otherPlayer !== player) {
+                  otherPlayer.pauseVideo();
+                }
+              });
+            }
+          }
+        }
+      });
+
+      youtubePlayers.set(video, player);
+    });
+  }
+
+  // 主日回顧：切換月份
+  async function showMonth(monthId, button) {
+    // 先停止並卸載舊月份影片
+    removeMonthPlayers();
+
+    document.querySelectorAll('.month-content').forEach(month => {
+      month.style.display = 'none';
+    });
+
+    // 顯示選取月份
+    const selectedMonth = document.getElementById(monthId);
+
+    if (!selectedMonth) return;
+
+    activeMonthId = monthId;
+    selectedMonth.style.display = 'block';
+
+    // 更新月份按鈕狀態
+    document.querySelectorAll('.month-buttons button').forEach(btn => {
+      btn.classList.remove('active');
+    });
+
+    button.classList.add('active');
+
+    // 載入目前月份影片
+    await loadMonthVideos(selectedMonth);
+  }
+</script>
 </html>
-
-
-
-
-
-
-
-
-
-
 

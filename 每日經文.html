@@ -311,14 +311,15 @@
 	</nav>
     <div class="content">
       <h2>歡迎來到興雅三一堂網站</h2>
-      <p>今天的靈修經文為：詩篇 42：1~5</p> 
+	  <div id="daily-devotion-box"></div>
+     <!-- <p>今天的靈修經文為：詩篇 42：1~5</p> 
 	  <h4> 流亡異鄉者的禱告（一）</h4>
 	  <p>可拉後裔的訓誨詩，交與伶長。</p>
 	  <p>1. 上帝啊，我的心切慕你，如鹿切慕溪水。</p> 
 	  <p>2. 我的心渴想上帝，就是永生上帝；我幾時得朝見上帝呢？</p> 
 	  <p>3. 我晝夜以眼淚當飲食，人不住地對我說：你的上帝在哪裏呢？</p> 
 	  <p>4. 我從前與眾人同往，用歡呼稱讚的聲音，領他們到上帝的殿裏，大家守節。我追想這些事，我的心極其悲傷。</p> 
-	  <p>5. 我的心哪，你為何憂悶？為何在我裏面煩躁？應當仰望上帝，因他笑臉幫助我；我還要稱讚他。</p> 
+	  <p>5. 我的心哪，你為何憂悶？為何在我裏面煩躁？應當仰望上帝，因他笑臉幫助我；我還要稱讚他。</p> -->
 	 <!-- <p> 6 節</p> -->
 	 <!-- <p>&nbsp;&nbsp;6. 以斯拉稱頌耶和華至大的上帝；眾民都舉手應聲說：「阿們！阿們！」就低頭，面伏於地，敬拜耶和華。</p> -->
 	 <!-- <p>&nbsp;&nbsp;7. 因為上帝賜給我們，不是膽怯的心，乃是剛強、仁愛、謹守的心。</p> -->
@@ -365,8 +366,10 @@
 	 <!-- <p>72. 你口中的訓言與我有益，勝於千萬的金銀。耶和華律法的公正</p> -->
 		
       <!-- 在這裡添加更多內容 -->
+	   
     </div>
-	<div id="ai-helper" style="border:1px solid #ccc; padding:10px; max-width:400px; background:#f9f9f9; border-radius:8px;">
+	<script src="ai-bot.js"></script>
+	<!-- <div id="ai-helper" style="border:1px solid #ccc; padding:10px; max-width:400px; background:#f9f9f9; border-radius:8px;">
 		<h3>AI 小助手</h3>
 		<div id="chat-box" style="height:150px; overflow-y:auto; border:1px solid #ddd; padding:8px; background:#fff; margin-bottom:8px;"></div>
 		<input type="text" id="user-input" placeholder="請輸入您的問題..." style="width:calc(100% - 70px); padding:6px;"/>
@@ -440,7 +443,7 @@
       sendBtn.click();
     }
   });
-</script>	
+</script> -->
     <script>
       function handleSelect(select) {
         select.options[0].style.display = 'none';
