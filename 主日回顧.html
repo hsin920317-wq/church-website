@@ -266,7 +266,134 @@
   	border-radius: 8px;
   	box-sizing: border-box;
   }
-}
+}h3 {
+      text-align: center;
+    }
+	
+  h4 {
+      text-align: center;
+    }
+
+
+      /* 主日回顧月份與影片區 */
+      .sunday-intro {
+        text-align: center;
+        margin-bottom: 28px;
+        line-height: 1.8;
+      }
+
+      .sunday-year {
+        text-align: center;
+        font-size: 28px;
+        font-weight: bold;
+        color: #34495e;
+        margin: 25px 0 18px;
+      }
+
+      .month-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin: 0 auto 28px;
+      }
+
+      .month-buttons button {
+        padding: 10px 20px;
+        border: 1px solid #cbd3dc;
+        border-radius: 8px;
+        background: rgba(255,255,255,0.9);
+        color: #34495e;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.2s, color 0.2s;
+      }
+
+      .month-buttons button:hover {
+        background: #e8eef5;
+      }
+
+      .month-buttons button.active {
+        background: #555;
+        color: white;
+        border-color: #555;
+      }
+
+      .month-content {
+        display: none;
+        margin-top: 20px;
+      }
+
+      .month-content.active {
+        display: block;
+      }
+
+      .month-content > h3 {
+        color: #34495e;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 10px;
+      }
+
+      .video-card {
+        background: rgba(255,255,255,0.92);
+        border-radius: 10px;
+        padding: 20px;
+        margin: 18px 0;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      }
+
+      .video-card h4 {
+        margin: 0 0 8px;
+        color: #34495e;
+        font-size: 19px;
+      }
+
+      .video-card p {
+        margin: 6px 0 14px;
+        color: #555;
+      }
+
+      .video-container {
+        position: relative;
+        width: 100%;
+        padding-bottom: 56.25%;
+        height: 0;
+        overflow: hidden;
+        border-radius: 8px;
+        background: #000;
+      }
+
+      .video-container iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      .month-empty {
+        text-align: center;
+        color: #777;
+        background: rgba(255,255,255,0.65);
+        border-radius: 8px;
+        padding: 25px 12px;
+      }
+
+      @media (max-width: 768px) {
+        .month-buttons {
+          gap: 8px;
+        }
+
+        .month-buttons button {
+          padding: 9px 14px;
+          font-size: 15px;
+        }
+
+        .video-card {
+          padding: 14px;
+        }
+      }
+
     </style>
   </head>
   <body>
@@ -310,8 +437,766 @@
   	</ul>
 	</nav>
     <div class="content">
-      <h2>歡迎來到興雅三一堂網站</h2>
-	  <p>您可在此瀏覽過去的每周主日影片作回顧。點擊月份就可瀏覽當月份的所有主日影片。</p>
+	<h2>歡迎來到興雅三一堂網站</h2>
+    <h3>興雅三一堂｜主日講道影片</h3>
+
+      <h4>您可在此瀏覽過去的每周主日影片作回顧。點擊月份就可瀏覽當月份的所有主日影片。</h4>
+
+      <div class="sunday-year">2026 年</div>
+
+      <!-- 月份按鈕：點選後會顯示該月份的影片 -->
+      <div class="month-buttons">
+        <button type="button" onclick="showMonth('month1', this)">1月</button>
+        <button type="button" onclick="showMonth('month2', this)">2月</button>
+        <button type="button" onclick="showMonth('month3', this)">3月</button>
+        <button type="button" onclick="showMonth('month4', this)">4月</button>
+        <button type="button" onclick="showMonth('month5', this)">5月</button>
+        <button type="button" onclick="showMonth('month6', this)">6月</button>
+        <button type="button" onclick="showMonth('month7', this)">7月</button>
+        <button type="button" onclick="showMonth('month8', this)">8月</button>
+        <button type="button" onclick="showMonth('month9', this)">9月</button>
+        <button type="button" onclick="showMonth('month10', this)">10月</button>
+        <button type="button" onclick="showMonth('month11', this)">11月</button>
+        <button type="button" onclick="showMonth('month12', this)">12月</button>
+      </div>
+
+      <!-- 每個月份各自是一個區塊，不使用 table -->
+      <section id="month1" class="month-content">
+        <h3>2026 年 1 月</h3>
+        <!-- <div class="month-empty">目前1月尚無主日影片。</div> -->
+        <div class="video-card">
+          <h4>1月1日｜主日聚會</h4>
+          <p>講道主題：信心的道路｜講員：林雪瑩牧師</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年1月1日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <h4>1月1日｜主日聚會</h4>
+          <p>講道主題：信心的道路｜講員：林雪瑩牧師</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年1月1日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <h4>1月1日｜主日聚會</h4>
+          <p>講道主題：信心的道路｜講員：林雪瑩牧師</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年1月1日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <h4>1月1日｜主日聚會</h4>
+          <p>講道主題：信心的道路｜講員：林雪瑩牧師</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年1月1日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </section>
+
+      <section id="month2" class="month-content">
+        <h3>2026 年 2 月</h3>
+        <!-- <div class="month-empty">目前2月尚無主日影片。</div> -->
+        <div class="video-card">
+          <h4>2月1日｜主日聚會</h4>
+          <p>講道主題：信心的道路｜講員：林雪瑩牧師</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年2月1日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>2月1日｜主日聚會</h4>
+          <p>講道主題：信心的道路｜講員：林雪瑩牧師</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年2月1日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>2月1日｜主日聚會</h4>
+          <p>講道主題：信心的道路｜講員：林雪瑩牧師</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年2月1日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>2月1日｜主日聚會</h4>
+          <p>講道主題：信心的道路｜講員：林雪瑩牧師</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年2月1日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </section>
+
+      <section id="month3" class="month-content">
+        <h3>2026 年 3 月</h3>
+        <!-- <div class="month-empty">目前3月尚無主日影片。</div> -->
+        <!-- 新增影片時，複製整個 video-card 區塊即可 -->
+        <div class="video-card">
+          <h4>3月1日｜主日聚會</h4>
+          <p>講道主題：信心的道路｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年3月1日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <h4>3月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年3月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>3月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年3月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>3月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年3月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </section>
+
+      <section id="month4" class="month-content">
+        <h3>2026 年 4 月</h3>
+         <div class="month-empty">目前4月尚無主日影片。</div> 
+        <!-- <div class="video-card">
+          <h4>4月1日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年4月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>4月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年4月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>4月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年4月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>4月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年4月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div> -->
+      </section>
+
+      <section id="month5" class="month-content">
+        <h3>2026 年 5 月</h3>
+         <div class="month-empty">目前5月尚無主日影片。</div> 
+        <!-- <div class="video-card">
+          <h4>5月1日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年5月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>5月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年5月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>5月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年5月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>5月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年5月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div> -->
+      </section>
+
+      <section id="month6" class="month-content">
+        <h3>2026 年 6 月</h3>
+        <div class="month-empty">目前6月尚無主日影片。</div>
+        <!-- <div class="video-card">
+          <h4>6月1日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年6月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>6月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年6月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>6月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年6月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>6月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年6月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div> -->
+      </section>
+
+      <section id="month7" class="month-content">
+        <h3>2026 年 7 月</h3>
+        <div class="month-empty">目前7月尚無主日影片。</div>
+        <!-- <div class="video-card">
+          <h4>7月1日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年7月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>7月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年7月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>7月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年7月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>7月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年7月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div> -->
+      </section>
+
+      <section id="month8" class="month-content">
+        <h3>2026 年 8 月</h3>
+        <div class="month-empty">目前8月尚無主日影片。</div>
+        <!-- <div class="video-card">
+          <h4>8月1日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年8月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>8月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年8月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>8月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年8月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>8月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年8月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div> -->
+      </section>
+
+      <section id="month9" class="month-content">
+        <h3>2026 年 9 月</h3>
+        <div class="month-empty">目前9月尚無主日影片。</div>
+        <!-- <div class="video-card">
+          <h4>9月1日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年9月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>9月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年9月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>9月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年9月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>9月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年9月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div> -->
+      </section>
+
+      <section id="month10" class="month-content">
+        <h3>2026 年 10 月</h3>
+        <div class="month-empty">目前10月尚無主日影片。</div>
+        <!-- <div class="video-card">
+          <h4>10月1日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年10月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>10月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年10月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>10月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年10月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>10月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年10月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div> -->
+      </section>
+
+      <section id="month11" class="month-content">
+        <h3>2026 年 11 月</h3>
+        <div class="month-empty">目前11月尚無主日影片。</div>
+        <!-- <div class="video-card">
+          <h4>11月1日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年11月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>11月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年11月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>11月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年11月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>11月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年11月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div> -->
+      </section>
+
+      <section id="month12" class="month-content">
+        <h3>2026 年 12 月</h3>
+        <div class="month-empty">目前12月尚無主日影片。</div>
+        <!-- <div class="video-card">
+          <h4>12月1日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年12月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>12月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年12月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>12月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年12月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4>12月8日｜主日聚會</h4>
+          <p>講道主題：愛與盼望｜講員：＿＿＿＿</p>
+          <div class="video-container">
+            <iframe
+              data-src="https://www.youtube.com/embed/npceX7r1K0w"
+              title="2026年12月8日主日聚會"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div> -->
+      </section>
     </div>
     <div id="ai-helper" style="border:1px solid #ccc; padding:10px; max-width:400px; background:#f9f9f9; border-radius:8px;">
 		<h3>AI 小助手</h3>
