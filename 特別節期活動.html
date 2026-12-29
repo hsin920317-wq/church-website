@@ -371,6 +371,124 @@
 	</nav>
     <div class="content">
 	  <h2>歡迎來到興雅三一堂網站</h2>
+    <!-- 跨年倒數計時卡片（貼在「歡迎來到興雅三一堂網站」標題正下方） -->
+<div id="newyear-countdown" style="display: none; background: linear-gradient(135deg, #2b5876 0%, #4e4376 100%); color: white; border-radius: 12px; padding: 18px 20px; margin: 16px 0 24px 0; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.12);">
+  <div id="ny-title" style="font-size: 16px; font-weight: bold; margin-bottom: 8px; letter-spacing: 1px;">
+    ✨ 距離 2027 跨年禱告 / 迎新倒數還有 ✨
+  </div>
+  <div id="ny-timer" style="font-size: 26px; font-weight: bold; color: #ffd700; letter-spacing: 2px;">
+    計算中...
+  </div>
+  <div style="font-size: 13px; color: #e0e0e0; margin-top: 8px;">
+    願上帝在新的一年賜下滿滿的恩典與平安與您同在 🙏
+  </div>
+</div>
+
+<script>
+  (function() {
+    const now = new Date();
+    const year = now.getFullYear();
+    // 自動設定「下一個元旦」為目標時間（例如現在 2026年底，目標就是 2027-01-01 00:00:00）
+    const nextYear = (now.getMonth() === 0 && now.getDate() <= 3) ? year : year + 1;
+    const targetTime = new Date(`${nextYear}-01-01T00:00:00`).getTime();
+
+    // 判斷是不是在「12月20日 ~ 1月3日」之間（只有這段時間才顯示，平常自動隱藏！）
+    const isNewYearSeason = (now.getMonth() === 11 && now.getDate() >= 20) || (now.getMonth() === 0 && now.getDate() <= 3);
+    
+    const box = document.getElementById('newyear-countdown');
+    if (!isNewYearSeason || !box) return;
+
+    box.style.display = 'block'; // 跨年期間才打開顯示
+
+    function updateNewYearTimer() {
+      const current = new Date().getTime();
+      const diff = targetTime - current;
+
+      // 如果已經跨過 00:00（1月1日～1月3日期間）
+      if (diff <= 0) {
+        document.getElementById('ny-title').textContent = `🎉 歡慶 ${nextYear} 新年快樂！🎉`;
+        document.getElementById('ny-timer').textContent = '以馬內利・新年蒙恩！';
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+      const s = Math.floor((diff % (1000 * 60)) / 1000).toString().padStart(2, '0');
+
+      document.getElementById('ny-timer').textContent = `${d} 天 ${h} 時 ${m} 分 ${s} 秒`;
+    }
+
+    updateNewYearTimer();
+    setInterval(updateNewYearTimer, 1000);
+  })();
+</script>
+<!-- 週日 9:30~11:45 自動現身的主日提醒與倒數卡片（平常自動隱藏！） -->
+<div id="sunday-countdown" style="display: none; background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%); border: 1px solid #bae6fd; border-radius: 12px; padding: 14px 18px; margin: 15px 0 22px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+  <div id="sun-title" style="font-size: 15px; font-weight: bold; color: #0369a1; margin-bottom: 6px;">
+    🔔 距離今日主日崇拜（10:00 開始）還有
+  </div>
+  <div id="sun-timer" style="font-size: 24px; font-weight: bold; color: #0284c7; letter-spacing: 1px;">
+    計算中...
+  </div>
+  <div style="font-size: 12px; color: #555; margin-top: 6px;">
+    📍 台北市中山區松江路259巷33號B1（誠摯邀請您一起來敬拜神 😊）
+  </div>
+</div>
+
+<script>
+  (function() {
+    function updateSundayTimer() {
+      const now = new Date();
+      const dayOfWeek = now.getDay(); // 0 = 星期日
+      const currentMinutes = now.getHours() * 60 + now.getMinutes(); // 換算成今天過了幾分鐘
+
+      const box = document.getElementById('sunday-countdown');
+      const titleEl = document.getElementById('sun-title');
+      const timerEl = document.getElementById('sun-timer');
+      if (!box || !titleEl || !timerEl) return;
+
+      // ✨ 設定自動顯示時段：禮拜天 (dayOfWeek === 0) 且時間在 09:30 (570分) ~ 11:45 (705分) 之間
+      const isSundayMorning = (dayOfWeek === 0 && currentMinutes >= 570 && currentMinutes <= 705);//true;
+
+      if (!isSundayMorning) {
+        box.style.display = 'none'; // 平常或聚會結束後，自動隱形不佔空間！
+        return;
+      }
+
+      // 只要在 09:30 ~ 11:45 之間，就自動現身！
+      box.style.display = 'block';
+
+      // 階段 A：09:30 ~ 09:59（最後 30 分鐘倒數！）
+      if (currentMinutes < 600) {
+        box.style.background = 'linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%)';
+        box.style.borderColor = '#bae6fd';
+        titleEl.style.color = '#0369a1';
+        timerEl.style.color = '#0284c7';
+        titleEl.textContent = '🔔 距離今日主日崇拜（10:00 開始）還有';
+
+        const target10AM = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 10, 0, 0, 0);
+        const diff = target10AM.getTime() - now.getTime();
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+        const s = Math.floor((diff % (1000 * 60)) / 1000).toString().padStart(2, '0');
+
+        timerEl.textContent = `${m} 分 ${s} 秒`;
+      } 
+      // 階段 B：10:00 ~ 11:45（聚會進行中！）
+      else {
+        box.style.background = 'linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%)';
+        box.style.borderColor = '#fde68a';
+        titleEl.style.color = '#b45309';
+        timerEl.style.color = '#d97706';
+        titleEl.textContent = '✨ 本週主日崇拜正在進行中！✨';
+        timerEl.textContent = '10:00 ~ 12:00 歡迎前來參加！';
+      }
+    }
+
+    updateSundayTimer();
+    setInterval(updateSundayTimer, 1000);
+  })();
+</script>
       <p></p>
 	
     <h3>教會的特別節期活動</h3>	
