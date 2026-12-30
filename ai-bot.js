@@ -55,18 +55,16 @@ function getTodayDevotion() {
 }
 
 // 當訪客打開「每日經文.html」時，自動把今天的經文畫進 #daily-devotion-box 裡
-// 當訪客打開「每日經文.html」時，自動把今天的經文畫進 #daily-devotion-box 裡
 document.addEventListener('DOMContentLoaded', () => {
   const box = document.getElementById('daily-devotion-box');
   if (!box) return;
 
   const todayData = getTodayDevotion();
-    const paragraphsHTML = todayData.content
+  const paragraphsHTML = todayData.content
     .split('\n')
     .filter(line => line.trim() !== '')
     .map(line => `<p style="white-space: pre-wrap;">${line}</p>`)
     .join('');
-
 
   box.innerHTML = `
     <p>今天的靈修經文為：${todayData.ref}</p>
@@ -75,6 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ${paragraphsHTML}
   `;
 });
+
 
 
 document.addEventListener('DOMContentLoaded', () => {
