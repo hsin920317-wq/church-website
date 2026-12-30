@@ -18,12 +18,18 @@ const PRAYED_LIST_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTw
       '</div>' +
     '</div>';
 
-  const scriptTag = document.currentScript;
-  if (scriptTag) {
-    scriptTag.insertAdjacentHTML('beforebegin', prayerHTML);
-  } else {
+  function mountPrayerCard() {
+  if (document.getElementById('prayer-card-section')) return;
+  
+  // 1. 優先尋找你在 HTML 裡預留的專屬位置
+  const targetBox = document.getElementById('prayer-box');
+  if (targetBox) {
+    targetBox.innerHTML = prayerHTML;
+  } else if (document.body) {
+    // 2. 如果那一頁忘了放預留位置，就自動排在網頁最下方（內容框外面）
     document.body.insertAdjacentHTML('beforeend', prayerHTML);
   }
+}
 
   // 自動去 Google 試算表抓取「已打勾禱告過」的稱呼名單！
   if (PRAYED_LIST_CSV_URL && PRAYED_LIST_CSV_URL.startsWith('http')) {
