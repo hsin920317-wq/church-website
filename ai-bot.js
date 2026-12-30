@@ -55,15 +55,29 @@ function getTodayDevotion() {
 }
 
 // 當訪客打開「每日經文.html」時，自動把今天的經文畫進 #daily-devotion-box 裡
+// 當訪客打開「每日經文.html」時，自動把今天的經文畫進 #daily-devotion-box 裡
 document.addEventListener('DOMContentLoaded', () => {
   const box = document.getElementById('daily-devotion-box');
-  if (!box) return; // 如果目前不是在「每日經文」那一頁，就自動跳過不執行
+  if (!box) return;
 
   const todayData = getTodayDevotion();
   const paragraphsHTML = todayData.content
     .split('\n')
     .filter(line => line.trim() !== '')
-    .map(line => `<p>${line.trim()}</p>`)
+        .map(line => {
+      const cleanLine = line.trim();
+      // 偵測開頭是不是「純數字」（後面有沒有加點 . 都可以！）
+      const match = cleanLine.match(/^(\d+)\.?\s*(.*)$/);
+      if (match) {
+        return `
+          <div style="display: flex; align-items: flex-start; margin-bottom: 10px;">
+            <span style="width: 2.2em; text-align: right; padding-right: 8px; flex-shrink: 0; font-variant-numeric: tabular-nums;">${match[1]}.</span>
+            <span style="flex: 1;">${match[2]}</span>
+          </div>`;
+      }
+      // 如果是小標題（例如「6~12 節」），就正常顯示
+      return `<p style="margin: 12px 0; font-weight: bold;">${cleanLine}</p>`;
+    })
     .join('');
 
   box.innerHTML = `
@@ -73,6 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ${paragraphsHTML}
   `;
 });
+
 
 document.addEventListener('DOMContentLoaded', () => {
   const botHTML = `
