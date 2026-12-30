@@ -60,10 +60,29 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!box) return;
 
   const todayData = getTodayDevotion();
-  const paragraphsHTML = todayData.content
+  const lines = todayData.content
     .split('\n')
-    .filter(line => line.trim() !== '')
-    .map(line => `<p style="white-space: pre-wrap;">${line}</p>`)
+    .map(line => line.trim())
+    .filter(line => line !== '');
+
+  // 1. 先檢查今天的經文裡，有沒有任何一行是「10 節以上」開頭的
+  const hasTwoDigits = lines.some(line => {
+    const match = line.match(/^(\d+)\.?\s*([^\d~～\-:：].*)$/);
+    return match && match[1].length >= 2;
+  });
+
+  // 2. 根據檢查結果決定要不要在個位數前面補兩格空白
+  const paragraphsHTML = lines
+    .map(cleanLine => {
+      const match = cleanLine.match(/^(\d+)\.?\s*([^\d~～\-:：].*)$/);
+      if (match) {
+        // 只有「當天有 10 節以上」且「這行是個位數」時，前面才補 2 格空白
+        const space = (hasTwoDigits && match[1].length === 1) ? '  ' : '';
+        return `<p style="white-space: pre-wrap;">${space}${match[1]}. ${match[2]}</p>`;
+      }
+      // 像「6~12 節」這種標題就原封不動顯示
+      return `<p style="white-space: pre-wrap;">${cleanLine}</p>`;
+    })
     .join('');
 
   box.innerHTML = `
