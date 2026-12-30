@@ -32,6 +32,22 @@ const devotionSchedule = {
 10. 田荒涼，地悲哀；因為五穀毀壞，新酒乾竭，油也缺乏。
 11. 農夫啊，你們要慚愧；修理葡萄園的啊，你們要哀號；因為大麥小麥與田間的莊稼都滅絕了。
 12. 葡萄樹枯乾；無花果樹衰殘。石榴樹、棕樹、蘋果樹，連田野一切的樹木也都枯乾；眾人的喜樂盡都消滅。`
+  },
+  '12-31': {
+    ref: '約珥書 1：1~3、6~12',
+    title: '',
+    subtitle: '',
+    content: `1. 耶和華的話臨到毗土珥的兒子約珥。百姓因收成受損壞而悲傷
+2. 老年人哪，當聽我的話；國中的居民哪，都要側耳而聽。在你們的日子，或你們列祖的日子，曾有這樣的事嗎？
+3. 你們要將這事傳與子，子傳與孫，孫傳與後代。
+6~12 節
+6. 有一隊蝗蟲又強盛又無數，侵犯我的地；牠的牙齒如獅子的牙齒，大牙如母獅的大牙。
+7. 牠毀壞我的葡萄樹，剝了我無花果樹的皮，剝盡而丟棄，使枝條露白。
+8. 我的民哪，你當哀號，像處女腰束麻布，為幼年的丈夫哀號。
+9. 素祭和奠祭從耶和華的殿中斷絕；事奉耶和華的祭司都悲哀。
+10. 田荒涼，地悲哀；因為五穀毀壞，新酒乾竭，油也缺乏。
+11. 農夫啊，你們要慚愧；修理葡萄園的啊，你們要哀號；因為大麥小麥與田間的莊稼都滅絕了。
+12. 葡萄樹枯乾；無花果樹衰殘。石榴樹、棕樹、蘋果樹，連田野一切的樹木也都枯乾；眾人的喜樂盡都消滅。`
   }
   // 👉 往下照這個格式複製貼上 '12-31'、'01-01'... 一次排好整個月！
 };
@@ -71,14 +87,21 @@ document.addEventListener('DOMContentLoaded', () => {
     return match && match[1].length >= 2;
   });
 
-  // 2. 根據檢查結果決定要不要在個位數前面補兩格空白
+  // 2. 根據檢查結果決定前後空白
   const paragraphsHTML = lines
     .map(cleanLine => {
       const match = cleanLine.match(/^(\d+)\.?\s*([^\d~～\-:：].*)$/);
       if (match) {
-        // 只有「當天有 10 節以上」且「這行是個位數」時，前面才補 2 格空白
-        const space = (hasTwoDigits && match[1].length === 1) ? '  ' : '';
-        return `<p style="white-space: pre-wrap;">${space}${match[1]}. ${match[2]}</p>`;
+        const verseNum = match[1];
+        const verseText = match[2];
+
+        // 數字「前面」的空白：只有「當天有 10 節以上」且「這行是個位數」時，前面才補 2 格空白
+        const frontSpace = (hasTwoDigits && verseNum.length === 1) ? '  ' : '';
+
+        // 數字點「後面」的空白：如果經文第一個字是「，就不空一格；否則空一格
+        const afterDotSpace = verseText.startsWith('「') ? '' : ' ';
+
+        return `<p style="white-space: pre-wrap;">${frontSpace}${verseNum}.${afterDotSpace}${verseText}</p>`;
       }
       // 像「6~12 節」這種標題就原封不動顯示
       return `<p style="white-space: pre-wrap;">${cleanLine}</p>`;
@@ -92,6 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ${paragraphsHTML}
   `;
 });
+
 
 
 
