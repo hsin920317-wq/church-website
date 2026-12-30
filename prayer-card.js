@@ -18,7 +18,8 @@ const PRAYED_LIST_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTw
       '</div>' +
     '</div>';
 
-  function mountPrayerCard() {
+  
+   function mountPrayerCard() {
   if (document.getElementById('prayer-card-section')) return;
   
   // 1. 優先尋找你在 HTML 裡預留的專屬位置
@@ -30,6 +31,13 @@ const PRAYED_LIST_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTw
     document.body.insertAdjacentHTML('beforeend', prayerHTML);
   }
 }
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', mountPrayerCard);
+} else {
+  mountPrayerCard();
+}
+  
 
   // 自動去 Google 試算表抓取「已打勾禱告過」的稱呼名單！
   if (PRAYED_LIST_CSV_URL && PRAYED_LIST_CSV_URL.startsWith('http')) {
@@ -61,3 +69,4 @@ function togglePrayerCard(forceOpen) {
     icon.textContent = '▼';
   }
 }
+
