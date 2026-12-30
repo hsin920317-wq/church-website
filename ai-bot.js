@@ -61,24 +61,12 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!box) return;
 
   const todayData = getTodayDevotion();
-  const paragraphsHTML = todayData.content
+    const paragraphsHTML = todayData.content
     .split('\n')
     .filter(line => line.trim() !== '')
-        .map(line => {
-      const cleanLine = line.trim();
-      // 偵測開頭是不是「純數字」（後面有沒有加點 . 都可以！）
-      const match = cleanLine.match(/^(\d+)\.?\s*(.*)$/);
-      if (match) {
-        return `
-          <div style="display: flex; align-items: flex-start; margin-bottom: 10px;">
-            <span style="width: 2.2em; text-align: right; padding-right: 8px; flex-shrink: 0; font-variant-numeric: tabular-nums;">${match[1]}.</span>
-            <span style="flex: 1;">${match[2]}</span>
-          </div>`;
-      }
-      // 如果是小標題（例如「6~12 節」），就正常顯示
-      return `<p style="margin: 12px 0; font-weight: bold;">${cleanLine}</p>`;
-    })
+    .map(line => `<p style="white-space: pre-wrap;">${line}</p>`)
     .join('');
+
 
   box.innerHTML = `
     <p>今天的靈修經文為：${todayData.ref}</p>
