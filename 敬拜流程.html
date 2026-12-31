@@ -397,7 +397,7 @@
   })();
 </script>
 
-<!-- ✨ 全自動「受難節 & 復活節 & 聖誕節」節期提醒卡片 -->
+<!-- ✨ 全自動「受難節 & 復活節 & 清明追思 & 聖誕節」節期提醒卡片 -->
 <div id="holiday-banner" style="display: none; border-radius: 12px; padding: 18px 20px; margin: 16px 0 24px 0; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); color: white;">
   <div id="holiday-title" style="font-size: 16px; font-weight: bold; margin-bottom: 8px; letter-spacing: 1px;"></div>
   <div id="holiday-timer" style="font-size: 24px; font-weight: bold; color: #ffd700; letter-spacing: 2px;"></div>
@@ -406,7 +406,11 @@
 
 <script>
 (function() {
-  // 👇【手動覆蓋開關】平常留空 '' 就會全自動計算復活節與受難節；若想手動指定復活節日期，請填 'YYYY-MM-DD'
+  // 👀【預覽測試開關】平常請保持空白 '' 才會依真實日期運作！
+  // 想偷看卡片長相，可暫時填入：'goodfriday'（受難節）、'easter'（復活節）、'qingming'（清明追思）、'christmas'（聖誕節）
+  const PREVIEW_MODE = ''; 
+
+  // 👇【復活節手動覆蓋開關】平常留空 '' 就會全自動計算；若想手動指定復活節日期，請填 'YYYY-MM-DD'
   const CUSTOM_EASTER_DATE = ''; 
 
   const now = new Date();
@@ -414,7 +418,7 @@
   const month = now.getMonth() + 1;
   const date = now.getDate();
 
-  // 1. 計算復活節日期（主日上午 10:00）
+  // 1. 全自動計算「復活節日期」（主日上午 10:00）
   function getEasterDate(y) {
     if (CUSTOM_EASTER_DATE) {
       return new Date(`${CUSTOM_EASTER_DATE}T10:00:00`);
@@ -436,11 +440,18 @@
     return new Date(y, eMonth - 1, eDay, 10, 0, 0);
   }
 
-  const easterDate = getEasterDate(year);
-  // ✨ 受難節 = 復活節往前推算 2 天（星期五）
-  const goodFridayDate = new Date(easterDate.getFullYear(), easterDate.getMonth(), easterDate.getDate() - 2);
+  // 2. 全自動計算「清明追思主日」（每年 4 月第一個星期日上午 10:00）
+  function getFirstAprilSunday(y) {
+    const aprilFirst = new Date(y, 3, 1, 10, 0, 0); // 4月1日 (月份從0算起，3代表4月)
+    const dayOfWeek = aprilFirst.getDay(); // 0=週日, 1=週一 ... 6=週六
+    const offset = (dayOfWeek === 0) ? 0 : (7 - dayOfWeek);
+    return new Date(y, 3, 1 + offset, 10, 0, 0);
+  }
 
-  // 判斷今天是不是「受難節當天」（比對年、月、日是否完全一致）
+  const easterDate = getEasterDate(year);
+  const goodFridayDate = new Date(easterDate.getFullYear(), easterDate.getMonth(), easterDate.getDate() - 2);
+  const qingmingSunday = getFirstAprilSunday(year);
+
   const isGoodFriday = (
     now.getFullYear() === goodFridayDate.getFullYear() &&
     now.getMonth() === goodFridayDate.getMonth() &&
@@ -449,6 +460,7 @@
 
   const msPerDay = 1000 * 60 * 60 * 24;
   const daysToEaster = (easterDate - now) / msPerDay;
+  const daysToQingming = (qingmingSunday - now) / msPerDay;
 
   const banner = document.getElementById('holiday-banner');
   const titleEl = document.getElementById('holiday-title');
@@ -457,19 +469,19 @@
   if (!banner) return;
 
   // === 情況 A：受難節 & 復活節期（復活節前 14 天 ~ 復活節當天） ===
-  if (daysToEaster <= 14 && daysToEaster >= -1) {
+  if (PREVIEW_MODE === 'goodfriday' || PREVIEW_MODE === 'easter' || (daysToEaster <= 14 && daysToEaster >= -1)) {
     banner.style.display = 'block';
 
-    // 階段 2：受難節當天（復活節前兩天，星期五）
-    if (isGoodFriday) {
-      banner.style.background = 'linear-gradient(135deg, #4a0e17 0%, #801323 100%)'; // 莊重深酒紅配色
+    // 受難節當天（深酒紅配色）
+    if (PREVIEW_MODE === 'goodfriday' || isGoodFriday) {
+      banner.style.background = 'linear-gradient(135deg, #4a0e17 0%, #801323 100%)';
       titleEl.textContent = `✝️ 今天是受難節（Good Friday） ✝️`;
       timerEl.textContent = '記念主耶穌為我們捨命十架的大愛';
       subEl.textContent = '「他誠然擔當我們的憂患，背負我們的痛苦。」（以賽亞書 53:4）';
       return;
     }
 
-    // 階段 1 & 3：復活節倒數與復活節當天（紫金色調）
+    // 復活節倒數與當天（紫金色調）
     banner.style.background = 'linear-gradient(135deg, #6a3093 0%, #a044ff 100%)';
     const targetTime = easterDate.getTime();
 
@@ -495,19 +507,47 @@
     return;
   }
 
-  // === 情況 B：聖誕節期（12月1日 ~ 12月25日 三階段自動切換） ===
-  if (month === 12 && date >= 1 && date <= 25) {
+  // === 情況 B：清明追思週（四月第一個主日的前 7 天 ~ 當天，溫馨柔青色調） ===
+  if (PREVIEW_MODE === 'qingming' || (daysToQingming <= 7 && daysToQingming >= -1)) {
+    banner.style.display = 'block';
+    banner.style.background = 'linear-gradient(135deg, #2c5e4f 0%, #4b8b78 100%)';
+    const targetTime = qingmingSunday.getTime();
+
+    function updateQingming() {
+      const diff = targetTime - new Date().getTime();
+      if (diff <= 0) {
+        titleEl.textContent = `🌿 ${year} 清明追思主日 🌿`;
+        timerEl.textContent = '於左側牆壁獻花，一同追思與感恩';
+        subEl.textContent = '在主的愛裡記念我們親愛的家人，盼望天家再相聚！';
+        return;
+      }
+      const d = Math.floor(diff / msPerDay);
+      const h = Math.floor((diff % msPerDay) / (1000 * 60 * 60)).toString().padStart(2, '0');
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+      const s = Math.floor((diff % (1000 * 60)) / 1000).toString().padStart(2, '0');
+
+      titleEl.textContent = `🌿 距離四月第一週「清明追思主日」還有 🌿`;
+      timerEl.textContent = `${d} 天 ${h} 時 ${m} 分 ${s} 秒`;
+      subEl.textContent = '教會將於主日聚會中於左側牆壁獻花，一同記念弟兄姊妹過世的家人';
+    }
+    updateQingming();
+    setInterval(updateQingming, 1000);
+    return;
+  }
+
+  // === 情況 C：聖誕節期（12月1日 ~ 12月25日 三階段自動切換） ===
+  if (PREVIEW_MODE === 'christmas' || (month === 12 && date >= 1 && date <= 25)) {
     banner.style.display = 'block';
     banner.style.background = 'linear-gradient(135deg, #1e5631 0%, #a4243b 100%)';
 
-    if (date === 24) {
+    if (date === 24 && !PREVIEW_MODE) {
       titleEl.textContent = `🕯️ 今天是平安夜 🕯️`;
       timerEl.textContent = '願主的平安與恩典常與您同在！';
       subEl.textContent = '今晚是一個充滿恩典與祝福的夜晚，歡迎來到興雅三一堂！';
       return;
     }
 
-    if (date === 25) {
+    if (date === 25 && !PREVIEW_MODE) {
       titleEl.textContent = `🎄 ${year} 聖誕快樂！ 🎄`;
       timerEl.textContent = '普天同慶救主降生，以馬內利！';
       subEl.textContent = '願上帝將滿滿的喜樂與祝福賜給您與您的家人！';
@@ -533,6 +573,7 @@
   }
 })();
 </script>
+
 
 <!-- 週日 9:30~11:45 自動現身的主日提醒與倒數卡片（平常自動隱藏！） -->
 <div id="sunday-countdown" style="display: none; background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%); border: 1px solid #bae6fd; border-radius: 12px; padding: 14px 18px; margin: 15px 0 22px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
