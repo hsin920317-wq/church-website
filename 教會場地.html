@@ -456,6 +456,7 @@
     if (!isNewYearSeason || !box) return;
 
     box.style.display = 'block'; // 跨年期間才打開顯示
+  document.getElementById('ny-title').textContent = `🎉 距離 ${nextYear} 跨年禱告 / 新年倒數還有 🎉`;
 
     function updateNewYearTimer() {
       const current = new Date().getTime();
