@@ -285,6 +285,15 @@
     margin-bottom: 20px !important;
   }
 
+  /* ✨ 讓手機版的紫色代禱卡跟完全展開的 AI 框一樣寬（不超出窄螢幕！） */
+  #prayer-card-section {
+    width: 100% !important;
+    max-width: 400px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+
   .desktop-spacer {
     display: none !important;
     height: 0px !important;
@@ -514,7 +523,7 @@
 	<script src="ai-bot.js"></script>
   <!-- <script src="event-modal.js"></script>-->
     <script src="prayer-card.js"></script>
-    
+
 <script>
   // ✨ 這裡放你「發佈到網路」的試算表 CSV 網址
   const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTXJYCst4saAC5F35GmfbuNYohP6PjtulTBkAKGPTAu9ga82-i-RuQ7VhN3DDyavFAb6ib51xqn-EjG/pub?gid=1386112486&single=true&output=csv';

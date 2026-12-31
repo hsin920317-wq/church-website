@@ -272,13 +272,13 @@
   }
 
   html, body {
-  overflow-x: clip !important;
-  overflow-y: visible !important;
-  height: auto !important;
-  max-height: none !important;
-}
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
 
-body {
+  body {
     padding-bottom: 20px !important; /* ✨ 蓋掉電腦版的 padding-bottom，消除手機版底部大片空白！ */
   }
 
@@ -287,6 +287,15 @@ body {
     width: 100% !important;
     max-width: 100% !important;
     margin-bottom: 20px !important;
+  }
+
+  /* ✨ 讓手機版的紫色代禱卡跟完全展開的 AI 框一樣寬（不超出窄螢幕！） */
+  #prayer-card-section {
+    width: 100% !important;
+    max-width: 400px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
   }
 
   .desktop-spacer {
