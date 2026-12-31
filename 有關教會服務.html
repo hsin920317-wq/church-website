@@ -266,7 +266,31 @@
   	border-radius: 8px;
   	box-sizing: border-box;
   }
+
+  html, body {
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  body {
+    padding-bottom: 20px !important; /* ✨ 蓋掉電腦版的 padding-bottom，消除手機版底部大片空白！ */
+  }
+
+  #ai-expand-slot {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 20px !important;
+  }
+
+  .desktop-spacer {
+    display: none !important;
+    height: 0px !important;
+  }
 }
+
     </style>
   </head>
   <body>
@@ -456,15 +480,61 @@
       <!-- 在這裡添加更多內容 -->
       
     </div>
-    <!--<div style="background: #fff8e7; border: 1px solid #f5cba7; border-radius: 12px; padding: 15px; text-align: center; max-width: 350px; margin: 20px auto;">
-  <div style="font-size: 14px; color: #8a3b08; margin-bottom: 5px;">🎄 2027 聖誕節主日聚會</div>
-  <div style="font-size: 20px; font-weight: bold; color: #d35400;">
-    目前已有 <span id="signup-count">計算中...</span> 人報名參加！
+    <!-- 1. 顯示報名人數的漂亮卡片 -->
+<!-- ✨ 外層並排容器：左邊給 AI 展開停靠，中間放統計與代禱卡（兩邊互不推擠！） -->
+<!-- ✨ 外層相對定位容器（不會影響上下高度） -->
+<!--<div style="position: relative; margin-top: 20px;">-->
+   <!--左側：AI 小助手展開專用停靠槽（絕對定位在最左邊，完全不推擠中間的卡片！） -->
+  <!--<div id="ai-expand-slot" style="position: absolute; left: 0; top: 0; width: 100%; max-width: 400px; z-index: 900; pointer-events: none;"></div>-->
+
+  <!-- 中間：統計卡片 + 紫色代禱卡（永遠正中央對齊，且緊貼內容框下方！）--> 
+  <!--<div style="max-width: 550px; margin: 0 auto;">-->
+    <!-- 1. 顯示報名人數的漂亮卡片 -->
+    <!--<div style="background: #fff8e7; border: 1px solid #f5cba7; border-radius: 12px; padding: 15px; text-align: center; max-width: 350px; margin: 0 auto 20px auto;">
+      <div style="font-size: 14px; color: #8a3b08; margin-bottom: 5px;">🎄 2027 聖誕節主日聚會</div>
+      <div style="font-size: 20px; font-weight: bold; color: #d35400;">
+        目前已有 <span id="signup-count">計算中...</span> 人報名參加！
+      </div>
+    </div>
+    <div id="prayer-box"></div>-->
+<!-- ✨ 外層相對定位容器（確保電腦版左右高度永遠齊平、互不推擠！） -->
+<div style="position: relative; margin-top: 20px;">
+
+  <!-- 左側：AI 小助手展開專用停靠槽（電腦版絕對定位在最左邊） -->
+  <div id="ai-expand-slot" style="position: absolute; left: 0; top: 0; width: 100%; max-width: 400px; z-index: 900; pointer-events: none;"></div>
+
+  <!-- 中間：紫色代禱卡（交給 prayer-card.js 自動載入，永遠置中且不推擠 AI） -->
+  <div style="max-width: 550px; margin: 0 auto;">
+    <div id="prayer-box"></div>
   </div>
-</div> -->
+
+</div>
+
+<!-- ✨ 電腦版透明墊片（防雙滾輪，手機版會自動隱藏） -->
+<div class="desktop-spacer" style="height: 0px; pointer-events: none;"></div>
 	<script src="ai-bot.js"></script>
   <!-- <script src="event-modal.js"></script>-->
   <script src="prayer-card.js"></script>
+
+<script>
+  // ✨ 這裡放你「發佈到網路」的試算表 CSV 網址
+  const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTXJYCst4saAC5F35GmfbuNYohP6PjtulTBkAKGPTAu9ga82-i-RuQ7VhN3DDyavFAb6ib51xqn-EjG/pub?gid=1386112486&single=true&output=csv';
+
+  fetch(SHEET_CSV_URL)
+    .then(response => response.text())
+    .then(text => {
+      const countEl = document.getElementById('signup-count');
+      if (countEl) {
+        // 讀取試算表 A1 格子的數字並顯示在畫面上
+        countEl.textContent = text.trim();
+      }
+    })
+    .catch(err => {
+      console.error('讀取報名人數失敗:', err);
+      const countEl = document.getElementById('signup-count');
+      if (countEl) countEl.textContent = '0';
+    });
+</script>  
 	<!-- <div id="ai-helper" style="border:1px solid #ccc; padding:10px; max-width:400px; background:#f9f9f9; border-radius:8px;">
 		<h3>AI 小助手</h3>
 		<div id="chat-box" style="height:150px; overflow-y:auto; border:1px solid #ddd; padding:8px; background:#fff; margin-bottom:8px;"></div>

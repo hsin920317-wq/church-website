@@ -37,6 +37,7 @@ const devotionSchedule = {
 
 // 取得今天經文的小工具（網頁與 AI 小助手共用）
 // 取得今天經文的小工具（網頁與 AI 小助手共用，同時支援 '01-01' 和 '1-1' 兩種寫法！）
+// 取得今天經文的小工具（網頁與 AI 小助手共用）
 function getTodayDevotion() {
   const now = new Date();
   const m = now.getMonth() + 1;
@@ -101,22 +102,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-
 document.addEventListener('DOMContentLoaded', () => {
   const botHTML = `
     <style>
       @media (max-width: 768px) {
         #ai-helper {
-          left: 50% !important;
-          transform: translateX(-50%) !important;
-          width: 90vw !important;
+          left: 16px !important;
+          transform: none !important;
+          width: 310px !important;
+          max-width: calc(100vw - 32px) !important;
           bottom: 85px !important;
           box-sizing: border-box !important;
         }
         #ai-helper.expanded-mode {
-          transform: none !important;
-          margin: 20px auto !important;
+          width: 100% !important;
+          max-width: 400px !important;
+          margin: 0 auto !important;
         }
+      }
       }
     </style>
 
@@ -301,35 +304,66 @@ function toggleExpand() {
   const chatBox = document.getElementById('chat-box');
   const expandBtn = document.getElementById('expand-btn');
   const toggleBtn = document.getElementById('chat-toggle-btn');
+  const expandSlot = document.getElementById('ai-expand-slot');
+  const spacer = document.querySelector('.desktop-spacer');
 
   if (!isExpanded) {
     aiHelper.classList.add('expanded-mode');
+    if (expandSlot) {
+      expandSlot.appendChild(aiHelper);
+    }
+
+    // ✨ 檢查代禱表單是否打開、是否為電腦版、以及這一頁有沒有統計卡片
+    const prayerForm = document.getElementById('prayer-form-container');
+    const isPrayerOpen = prayerForm && prayerForm.style.display === 'block';
+    const isDesktop = window.innerWidth > 768;
+    const hasStats = !!document.getElementById('signup-count'); // 偵測這頁有沒有統計卡片
+
+    // ✨ 只有「電腦版」且「代禱表單沒打開」時才加 320px 墊高；手機版永遠保持 0px！
+    // ✨ 電腦版且表單沒開時：有統計卡片只墊 180px，沒統計卡片才墊 320px！
+    if (spacer) {
+      if (isDesktop && !isPrayerOpen) {
+        spacer.style.height = hasStats ? '180px' : '320px';
+      } else {
+        spacer.style.height = '0px';
+      }}
+
     aiHelper.style.setProperty('position', 'static', 'important');
+    aiHelper.style.boxSizing = 'border-box';
+    aiHelper.style.pointerEvents = 'auto';
     aiHelper.style.width = '100%';
     aiHelper.style.maxWidth = '400px';
+    aiHelper.style.margin = '0';
+    aiHelper.style.boxShadow = 'none';
+    chatBox.style.height = '180px';
+    toggleBtn.style.display = 'none';
+    expandBtn.textContent = '🗗';
+    isExpanded = true;
+    aiHelper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } else {
+    aiHelper.classList.remove('expanded-mode');
+    document.body.appendChild(aiHelper);
+    if (spacer) {
+      spacer.style.height = '0px';
+    }
+    aiHelper.style.setProperty('position', 'fixed', 'important');
+    aiHelper.style.bottom = '88px';
+    aiHelper.style.left = '20px';
+    aiHelper.style.width = '320px';
+    aiHelper.style.maxWidth = '90vw';
+    aiHelper.style.margin = '0';
+    aiHelper.style.boxShadow = '0 5px 20px rgba(0,0,0,0.2)';
+    chatBox.style.height = '200px';
+    toggleBtn.style.display = 'block';
+    expandBtn.textContent = '⛶';
+    isExpanded = false;
+  }
+}
 
-aiHelper.style.margin = '20px 0';
-aiHelper.style.boxShadow = 'none';
-chatBox.style.height = '180px';
-toggleBtn.style.display = 'none';
-expandBtn.textContent = '🗗';
-isExpanded = true;
-aiHelper.scrollIntoView({ behavior: 'smooth' });
-} else {
-aiHelper.classList.remove('expanded-mode');
-aiHelper.style.setProperty('position', 'fixed', 'important');
-aiHelper.style.bottom = '88px';
-aiHelper.style.left = '20px';
-aiHelper.style.width = '320px';
-aiHelper.style.maxWidth = '90vw';
-aiHelper.style.margin = '0';
-aiHelper.style.boxShadow = '0 5px 20px rgba(0,0,0,0.2)';
-chatBox.style.height = '200px';
-toggleBtn.style.display = 'block';
-expandBtn.textContent = '⛶';
-isExpanded = false;
-}
-}
+
+
+
+
 async function getAIResponse(question) {
 const lower = question.toLowerCase().trim();
 const has = (words) => words.some(w => lower.includes(w));
@@ -337,9 +371,6 @@ const has = (words) => words.some(w => lower.includes(w));
   // 1. 今日經文（自動抓今天排定的經文章節！）
   if (has(['今日經文', '今日經節', '今天經文', '今天經節', '靈修經文', '靈修經節', '今日的經節', '今日的經文', '今天的經節', '今天的經文'])) {
     const todayData = getTodayDevotion();
-    if (todayData.ref === '尚未更新') {
-      return '平安！今日的靈修經文同工還在更新中喔，請稍後再來查看，或直接問我其他聖經經文也可以幫您查詢！😊';
-    }
     return `今日經文為 ${todayData.ref}，可於手機查詢或於此網站的「有關教會服務」下的「每日經文」查看完整經文喔！😊`;
   }
 

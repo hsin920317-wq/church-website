@@ -61,12 +61,30 @@ function togglePrayerCard(forceOpen) {
   if (!container || !icon) return;
 
   const isHidden = (container.style.display === 'none' || container.style.display === '');
-  if (forceOpen === true || isHidden) {
+  const willOpen = (forceOpen === true || isHidden);
+
+  if (willOpen) {
     container.style.display = 'block';
     icon.textContent = '▲';
   } else {
     container.style.display = 'none';
     icon.textContent = '▼';
   }
+
+  // ✨ 同步更新底部墊片高度（手機版永遠 0px；電腦版依有無統計卡片自動調整）
+  const spacer = document.querySelector('.desktop-spacer');
+  if (spacer) {
+    const aiHelper = document.getElementById('ai-helper');
+    const isAiExpanded = aiHelper && aiHelper.classList.contains('expanded-mode');
+    const isDesktop = window.innerWidth > 768;
+    const hasStats = !!document.getElementById('signup-count');
+
+    if (isDesktop && !willOpen && isAiExpanded) {
+      spacer.style.height = hasStats ? '180px' : '320px';
+    } else {
+      spacer.style.height = '0px';
+    }
+  }
 }
+
 

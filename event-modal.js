@@ -36,3 +36,5 @@ function toggleSignupModal() {
   overlay.style.display = (overlay.style.display === 'none' || overlay.style.display === '') ? 'flex' : 'none';
 }
 
+
+
