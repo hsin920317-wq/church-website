@@ -525,10 +525,11 @@
 </script>
 
 <!-- ✨ 全自動「受難節 & 復活節 & 清明追思 & 聖誕節」節期提醒卡片 -->
-<div id="holiday-banner" style="display: none; border-radius: 12px; padding: 18px 20px; margin: 16px 0 24px 0; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); color: white;">
+<!-- 樣式已調整為與 newyear-countdown 完全一致（自動撐滿外層寬度） -->
+<div id="holiday-banner" style="display: none; border-radius: 12px; padding: 18px 20px; margin: 16px 0 24px 0; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.12); color: white;">
   <div id="holiday-title" style="font-size: 16px; font-weight: bold; margin-bottom: 8px; letter-spacing: 1px;"></div>
-  <div id="holiday-timer" style="font-size: 24px; font-weight: bold; color: #ffd700; letter-spacing: 2px;"></div>
-  <div id="holiday-sub" style="font-size: 13px; color: #f0f0f0; margin-top: 8px;"></div>
+  <div id="holiday-timer" style="font-size: 26px; font-weight: bold; color: #ffd700; letter-spacing: 2px;"></div>
+  <div id="holiday-sub" style="font-size: 13px; color: #e0e0e0; margin-top: 8px;"></div>
 </div>
 
 <script>
@@ -569,8 +570,8 @@
 
   // 2. 全自動計算「清明追思主日」（每年 4 月第一個星期日上午 10:00）
   function getFirstAprilSunday(y) {
-    const aprilFirst = new Date(y, 3, 1, 10, 0, 0); // 4月1日 (月份從0算起，3代表4月)
-    const dayOfWeek = aprilFirst.getDay(); // 0=週日, 1=週一 ... 6=週六
+    const aprilFirst = new Date(y, 3, 1, 10, 0, 0);
+    const dayOfWeek = aprilFirst.getDay();
     const offset = (dayOfWeek === 0) ? 0 : (7 - dayOfWeek);
     return new Date(y, 3, 1 + offset, 10, 0, 0);
   }
@@ -595,11 +596,10 @@
   const subEl = document.getElementById('holiday-sub');
   if (!banner) return;
 
-  // === 情況 A：受難節 & 復活節期（復活節前 14 天 ~ 復活節當天） ===
+  // === 情況 A：受難節 & 復活節期 ===
   if (PREVIEW_MODE === 'goodfriday' || PREVIEW_MODE === 'easter' || (daysToEaster <= 14 && daysToEaster >= -1)) {
     banner.style.display = 'block';
 
-    // 受難節當天（深酒紅配色）
     if (PREVIEW_MODE === 'goodfriday' || isGoodFriday) {
       banner.style.background = 'linear-gradient(135deg, #4a0e17 0%, #801323 100%)';
       titleEl.textContent = `✝️ 今天是受難節（Good Friday） ✝️`;
@@ -608,7 +608,6 @@
       return;
     }
 
-    // 復活節倒數與當天（紫金色調）
     banner.style.background = 'linear-gradient(135deg, #6a3093 0%, #a044ff 100%)';
     const targetTime = easterDate.getTime();
 
@@ -634,7 +633,7 @@
     return;
   }
 
-  // === 情況 B：清明追思週（四月第一個主日的前 7 天 ~ 當天，溫馨柔青色調） ===
+  // === 情況 B：清明追思週 ===
   if (PREVIEW_MODE === 'qingming' || (daysToQingming <= 7 && daysToQingming >= -1)) {
     banner.style.display = 'block';
     banner.style.background = 'linear-gradient(135deg, #2c5e4f 0%, #4b8b78 100%)';
@@ -662,7 +661,7 @@
     return;
   }
 
-  // === 情況 C：聖誕節期（12月1日 ~ 12月25日 三階段自動切換） ===
+  // === 情況 C：聖誕節期 ===
   if (PREVIEW_MODE === 'christmas' || (month === 12 && date >= 1 && date <= 25)) {
     banner.style.display = 'block';
     banner.style.background = 'linear-gradient(135deg, #1e5631 0%, #a4243b 100%)';
@@ -681,7 +680,14 @@
       return;
     }
 
-    const christmasTarget = new Date(year, 11, 25, 0, 0, 0).getTime();
+    // 修正：若今年 12/25 已過，預覽時自動改抓明年的聖誕節，確保中間計時器文字正常顯示
+    let targetYear = year;
+    let christmasTarget = new Date(targetYear, 11, 25, 0, 0, 0).getTime();
+    if (christmasTarget <= now.getTime()) {
+      targetYear = year + 1;
+      christmasTarget = new Date(targetYear, 11, 25, 0, 0, 0).getTime();
+    }
+
     function updateChristmas() {
       const diff = christmasTarget - new Date().getTime();
       if (diff <= 0) return;
@@ -690,7 +696,7 @@
       const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
       const s = Math.floor((diff % (1000 * 60)) / 1000).toString().padStart(2, '0');
 
-      titleEl.textContent = `🎄 快到聖誕節囉！距離 ${year} 聖誕節還有 🎄`;
+      titleEl.textContent = `🎄 快到聖誕節囉！距離 ${targetYear} 聖誕節還有 🎄`;
       timerEl.textContent = `${d} 天 ${h} 時 ${m} 分 ${s} 秒`;
       subEl.textContent = '11月起教會已換上溫馨聖誕布置，歡迎邀請親友一起來歡度聖誕！';
     }
